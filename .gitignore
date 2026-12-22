@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# MLflow local tracking store and generated artifacts
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Data (not tracked: get the archive and put train.csv / test.csv here)
+data/
+*.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing / linters / type checkers
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
