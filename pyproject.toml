@@ -1,0 +1,42 @@
+[project]
+name = "mlflow-antifraud"
+version = "0.1.0"
+description = "Практика по MLflow: очередь ручной проверки подозрительных аккаунтов"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+keywords = ["mlflow", "machine-learning", "anomaly-detection", "isolation-forest"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[tool.black]
+line-length = 90
+target-version = ["py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 90
+known_first_party = ["train_job"]
+
+[tool.flake8]
+max-line-length = 90
+extend-ignore = ["E203", "W503"]
+max-complexity = 12
+per-file-ignores = [
+    # удобные импорты из __init__.py без __all__
+    "**/__init__.py: F401",
+    # matplotlib.use("Agg") должен вызываться до импорта pyplot
+    "train_job.py: E402",
+]
+count = true
+show-source = true
+statistics = true
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unused_configs = true
