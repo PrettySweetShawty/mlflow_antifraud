@@ -15,10 +15,6 @@ mlruns/
 mlartifacts/
 mlflow.db
 
-# Data (not tracked: get the archive and put train.csv / test.csv here)
-data/
-*.csv
-
 # Jupyter
 .ipynb_checkpoints/
 

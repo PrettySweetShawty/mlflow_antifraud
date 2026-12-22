@@ -6,7 +6,7 @@
 
 ## Подготовка · 10 минут
 
-Распакуйте архив и откройте терминал в папке с `train_job.py`. Используйте Python 3.11 или 3.12. Если окружение с прошлого занятия уже настроено, активируйте его. Для нового окружения выполните `python -m venv .venv` и активируйте его командой `source .venv/bin/activate` в Linux или macOS либо `.\.venv\Scripts\Activate.ps1` в Windows PowerShell.
+Склонируйте репозиторий и откройте терминал в папке с `train_job.py` — данные уже лежат в `data/`. Используйте Python 3.11 или 3.12. Если окружение с прошлого занятия уже настроено, активируйте его. Для нового окружения выполните `python -m venv .venv` и активируйте его командой `source .venv/bin/activate` в Linux или macOS либо `.\.venv\Scripts\Activate.ps1` в Windows PowerShell.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -70,7 +70,7 @@ python train_job.py --test RUN_ID
 ```text
 .
 ├── train_job.py             # обучение IsolationForest, логирование в MLflow, оценка на тесте
-├── data/                    # train.csv и test.csv (не коммитятся, см. .gitignore)
+├── data/                    # train.csv (20 000 строк) и test.csv (5 000 строк)
 ├── requirements.txt         # зависимости проекта
 ├── requirements-dev.txt     # зависимости для линтеров и pre-commit
 ├── pyproject.toml           # метаданные проекта и настройки black, isort, flake8, mypy
@@ -112,8 +112,9 @@ pre-commit run --all-files  # проверить весь репозиторий
   в CI на каждый PR. Код с падающими проверками не принимается.
 - **Зависимости зафиксированы.** Рантайм-зависимости — в `requirements.txt`,
   инструменты разработки — в `requirements-dev.txt`; версии закреплены точными пинами.
-- **Данные и артефакты не хранятся в git.** `data/`, `mlruns/`, `.venv/` и архивы
-  перечислены в `.gitignore`. Результаты экспериментов воспроизводятся командами
+- **Данные под контролем версий, артефакты — нет.** Учебный датасет (`data/`) лежит
+  в репозитории, чтобы проект запускался сразу после клонирования; `mlruns/`, `.venv/`
+  и архивы перечислены в `.gitignore`. Результаты экспериментов воспроизводятся командами
   `python train_job.py --local` и `python train_job.py --local --test RUN_ID`;
   параметры и метрики каждого запуска фиксируются в MLflow.
 - **Документация обновляется вместе с кодом.** Изменение поведения, инструментов или
